@@ -4,12 +4,10 @@ import { RootProvider } from 'fumadocs-ui/provider/next'
 import {
   SITE_URL,
   GITHUB_URL,
-  CLARITY_ENABLED,
-  CLARITY_PROJECT_ID,
   GTM_ENABLED,
   GTM_CONTAINER_ID,
 } from '@/lib/site'
-import { clarityTag, gtmTag } from '@/lib/consent'
+import { gtmTag } from '@/lib/consent'
 import { ConsentBanner } from '@/components/site/ConsentBanner'
 import { mono, sans, serif } from './fonts'
 import './global.css'
@@ -54,14 +52,9 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
     className={`${serif.variable} ${sans.variable} ${mono.variable}`}
     suppressHydrationWarning
   >
-    {CLARITY_ENABLED || GTM_ENABLED ? (
+    {GTM_ENABLED ? (
       <head>
-        {CLARITY_ENABLED ? (
-          <script dangerouslySetInnerHTML={{ __html: clarityTag(CLARITY_PROJECT_ID) }} />
-        ) : null}
-        {GTM_ENABLED ? (
-          <script dangerouslySetInnerHTML={{ __html: gtmTag(GTM_CONTAINER_ID) }} />
-        ) : null}
+        <script dangerouslySetInnerHTML={{ __html: gtmTag(GTM_CONTAINER_ID) }} />
       </head>
     ) : null}
     <body
@@ -78,7 +71,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
       >
         {children}
       </RootProvider>
-      {CLARITY_ENABLED ? <ConsentBanner /> : null}
+      {GTM_ENABLED ? <ConsentBanner /> : null}
     </body>
   </html>
 )
