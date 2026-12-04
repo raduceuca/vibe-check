@@ -47,6 +47,7 @@ import { createWebEssentialsDetector } from './detectors/webEssentials.js'
 import { createHeavyLibraryDetector } from './detectors/heavyLibrary.js'
 import { createSeoDetector } from './detectors/seo.js'
 import { createAeoDetector } from './detectors/aeo.js'
+import { createSlopDetector } from './detectors/slop.js'
 import { BeaconClient, type BeaconStatus } from './beacon/beaconClient.js'
 
 type SnapshotCallback = (snapshot: VibeSnapshot) => void
@@ -437,6 +438,7 @@ export class VibeCheckEngine implements VibeEngine {
       [enabled.heavyLibrary, 'heavy-library', () => createHeavyLibraryDetector()],
       [enabled.seo, 'seo', () => createSeoDetector()],
       [enabled.aeo, 'aeo', () => createAeoDetector()],
+      [enabled.slop, 'slop', () => createSlopDetector()],
     ]
     return new Map(
       entries

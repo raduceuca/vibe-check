@@ -1,7 +1,7 @@
 import { useState, lazy, Suspense, memo, type CSSProperties } from 'react'
 import type { LivelinePoint } from 'liveline'
 import type { ProjectImpactSummary, VibeSnapshot, VibeIssue } from '@wcgw/vibe-check-core'
-import { SEO_CRITERIA_COUNT, AEO_CRITERIA_COUNT } from '@wcgw/vibe-check-core'
+import { SEO_CRITERIA_COUNT, AEO_CRITERIA_COUNT, SLOP_CRITERIA_COUNT } from '@wcgw/vibe-check-core'
 import type { TrackedIssue } from '../../store/issueStore.js'
 import type { FpsHistory, FpsSample } from '../../hooks/useFpsHistory.js'
 import type { PanelType, ViewTab } from '../types.js'
@@ -126,6 +126,7 @@ export const MonitorView = memo(({
   // Audit scores for the dashboard chips — unresolved findings vs total criteria.
   const seoScore = auditScore(SEO_CRITERIA_COUNT, tracked.filter((t) => t.issue.detector === 'seo' && t.status !== 'resolved').length)
   const aeoScore = auditScore(AEO_CRITERIA_COUNT, tracked.filter((t) => t.issue.detector === 'aeo' && t.status !== 'resolved').length)
+  const slopScore = auditScore(SLOP_CRITERIA_COUNT, tracked.filter((t) => t.issue.detector === 'slop' && t.status !== 'resolved').length)
 
   return (
     <div style={{ animation: `vc-fade-in ${T.durationFast} ${T.ease}` }}>
@@ -220,11 +221,12 @@ export const MonitorView = memo(({
       <div style={{ ...SECTION_GAP, paddingBottom: 14 }}>
         <SectionDivider />
         <div style={{ ...SUBKICKER, marginTop: 8 }}>audits</div>
-        {/* Two chips only — a 2-col grid (not the 3-col STAT_GRID) so the vibe
-            label never truncates at the panel's default 320px width. */}
+        {/* 2-col grid so the labels stay intact at the panel's 320px width.
+            The third chip wraps onto its own row. */}
         <div style={{ ...STAT_GRID, gridTemplateColumns: '1fr 1fr' }}>
           <AuditScoreChip label={mode === 'vibe' ? 'search' : 'seo'} score={seoScore} onClick={() => onOpenView('seo')} />
           <AuditScoreChip label={mode === 'vibe' ? 'answers' : 'aeo'} score={aeoScore} onClick={() => onOpenView('aeo')} />
+          <AuditScoreChip label={mode === 'vibe' ? 'look' : 'slop'} score={slopScore} onClick={() => onOpenView('slop')} />
         </div>
       </div>
 

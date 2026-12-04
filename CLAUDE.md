@@ -82,10 +82,10 @@ leaderboard), `demo`, `e2e/mcp-roundtrip`.
 
 - **Collectors** (`src/collectors/`) — FPS, long frames, memory, web vitals,
   resources, console. Interface: `start` / `stop` / `getStats` / `onUpdate`.
-- **Detectors** (`src/detectors/`) — 13 factories (`create*Detector()`): DOM
+- **Detectors** (`src/detectors/`) — 14 factories (`create*Detector()`): DOM
   bloat, duplicate requests, console spam, memory leak, layout thrashing,
   unoptimized/large images, long-task attribution, resource bloat, heavy
-  library, web essentials, SEO, AEO.
+  library, web essentials, SEO, AEO, AI slop.
 - **Engine** (`src/engine.ts`) — `VibeCheckEngine`: `start()`, `stop()`,
   `getSnapshot()`, `onSnapshot(cb)`. Snapshots carry each detector's run status
   (`detectors`, `engineStartedAt`), which the hub uses to verify fixes.
@@ -95,7 +95,7 @@ leaderboard), `demo`, `e2e/mcp-roundtrip`.
 
 ### React (`@wcgw/vibe-check`)
 
-- **VibeCheck** — six-tab overlay: Monitor, Agent, SEO, AEO, Prompts, Settings
+- **VibeCheck** — seven-tab overlay: Monitor, Agent, SEO, AEO, Slop, Prompts, Settings
 - **PerfToggle** — keyboard toggle (**Alt+Shift+V**)
 - **Hooks** — `useVibeCheck`, `useFrameRate`, `useWebVitals`, `useMemory`,
   `useLongFrames`, `useDetectedIssues`, `useIssueStore`, `useIssueWorkflow`,

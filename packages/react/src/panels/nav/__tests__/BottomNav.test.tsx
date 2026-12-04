@@ -9,7 +9,7 @@ describe('BottomNav agent connection state', () => {
         activeView="monitor"
         onSelect={vi.fn()}
         mode="vibe"
-        counts={{ agent: 2, seo: 0, aeo: 0 }}
+        counts={{ agent: 2, seo: 0, aeo: 0, slop: 0 }}
         agentConnectionState="waiting"
       />,
     )
@@ -24,7 +24,7 @@ describe('BottomNav agent connection state', () => {
         activeView="settings"
         onSelect={vi.fn()}
         mode="technical"
-        counts={{ agent: 0, seo: 0, aeo: 0 }}
+        counts={{ agent: 0, seo: 0, aeo: 0, slop: 0 }}
         agentConnectionState="connected"
       />,
     )

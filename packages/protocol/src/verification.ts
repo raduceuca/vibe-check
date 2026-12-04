@@ -30,6 +30,7 @@ export const DETECTOR_KINDS: Readonly<Record<DetectorName, DetectorKind>> = {
   'heavy-library': 'continuous',
   seo: 'audit',
   aeo: 'audit',
+  slop: 'audit',
 }
 
 export const isAuditDetector = (detector: DetectorName): detector is AuditDetectorName =>

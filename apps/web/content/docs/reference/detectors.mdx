@@ -1,9 +1,9 @@
 ---
 title: Detector & audit reference
-description: All 13 detectors, their thresholds, the audit check ids, and where to fix each.
+description: All 14 detectors, their thresholds, the audit check ids, and where to fix each.
 ---
 
-All 13 detectors are enabled by default; toggle any of them via
+All 14 detectors are enabled by default; toggle any of them via
 `config.detectors` (see [The Engine](/docs/concepts/engine#configuration)). The
 `Fix guide` column links to a fix guide for each — framework-specific where the
 fix differs.
@@ -23,10 +23,11 @@ fix differs.
 | `heavy-library` | Known heavy libraries and their pitfalls | 16 library signatures | [Heavy dependencies](/fix/heavy-dependencies) |
 | `seo` | Discoverability / search-visibility problems | 20 checks (title ≤ 60, description ≤ 160 chars, …) | [Search visibility](/fix/seo) |
 | `aeo` | AI answer-engine / agent readiness | 9 checks | [AI readiness](/fix/aeo) |
+| `slop` | Generic AI look (stock patterns that read as generated) | 13 checks, score is a 0-100 pass rate | Widget prompt |
 
 ## Audit checks
 
-The `seo`, `aeo`, and `web-essentials` detectors each emit one issue per failed
+The `seo`, `aeo`, `web-essentials`, and `slop` detectors each emit one issue per failed
 check. Each check id below is the value carried in the issue's `evidence.check`.
 
 ### Search visibility (`seo`) — 20 checks
@@ -76,6 +77,24 @@ Fix guides live under [/fix/essentials](/fix/essentials).
 - `viewport` — Missing viewport meta tag
 - `lang` — Missing lang attribute on &lt;html&gt;
 - `charset` — Missing charset declaration
+
+### Generic AI look (`slop`): 13 checks
+
+The score is a cleanliness pass rate from 0 to 100. 100 means no tells fired. Evidence is `check`, `selector`, `text`, `source`, and `fix`. The portable report is `vibecheck.slop.v1`.
+
+- `eyebrow-label`: Small caps labels above headings
+- `italic-headline`: Accent word inside the headline
+- `numbered-sections`: Numbered sections
+- `card-everywhere`: Content wrapped in cards
+- `cta-arrow`: Arrows stuck on links and buttons
+- `purple-gradient`: Default purple gradient
+- `emoji-bullets`: Emoji bullets in a feature list
+- `generic-hero`: Generic hero copy
+- `em-dash-heavy`: Em dashes piled up in the copy
+- `three-column-features`: Three equal feature columns with icons
+- `uniform-chrome`: Same radius and shadow on every box
+- `inter-only`: Inter is the only typeface
+- `trusted-by-placeholders`: Trusted by strip with placeholder logos
 
 <Callout title="Evidence shapes">
   Each issue carries a typed `evidence` object — e.g. `dom-bloat` emits

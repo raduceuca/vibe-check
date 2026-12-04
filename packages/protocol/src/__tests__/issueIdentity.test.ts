@@ -68,6 +68,10 @@ describe('stable issue identity', () => {
     expect(getIssueIdentity(first)).toBe(getIssueIdentity(second))
     expect(getIssueIdentity(issue({ method: 'warn' }, 'console-spam'))).not.toBe(getIssueIdentity(first))
     expect(getIssueIdentity(issue({ check: 'h1-missing' }))).toBe('seo|h1-missing')
+    expect(getIssueIdentity(issue({ check: 'eyebrow-label' }, 'slop'))).toBe('slop|eyebrow-label')
+    expect(getIssueIdentity(issue({ check: 'cta-arrow' }, 'slop'))).not.toBe(
+      getIssueIdentity(issue({ check: 'eyebrow-label' }, 'slop')),
+    )
     expect(getIssueIdentity(issue({}, 'dom-bloat'))).toBe('dom-bloat|dom-bloat')
   })
 

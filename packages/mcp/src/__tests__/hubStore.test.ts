@@ -45,7 +45,7 @@ const detectorStatus = (
   evaluatedAt: number,
 ): DetectorRunStatus => ({
   detector,
-  kind: detector === 'seo' || detector === 'aeo' || detector === 'web-essentials' ? 'audit' : 'continuous',
+  kind: detector === 'seo' || detector === 'aeo' || detector === 'web-essentials' || detector === 'slop' ? 'audit' : 'continuous',
   observingSince: evaluatedAt - 1,
   settledAt: evaluatedAt - 1,
   evaluatedAt,

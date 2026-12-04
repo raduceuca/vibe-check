@@ -6,7 +6,7 @@ import { createIssue } from './createIssue.js'
 import { createIssueBook } from './issueBook.js'
 import { createRunTracker } from './runStatus.js'
 
-// ── Shared audit lifecycle (seo, aeo, web-essentials) ────────────────────────
+// ── Shared audit lifecycle (seo, aeo, web-essentials, slop) ──────────────────
 // One run = every synchronous DOM check, then every network probe. A run can be
 // repeated: start() after stop(), clear() while running, or the engine's
 // recheck() (SPA route change, verification) each start a fresh run, and a run
@@ -21,6 +21,11 @@ export interface AuditFinding {
   readonly title: string
   readonly description: string
   readonly detail?: string
+  // Slop tells also name the element. Other audits leave these unset.
+  readonly selector?: string
+  readonly text?: string
+  readonly source?: string
+  readonly fix?: string
 }
 
 export type ProbeFn = (url: string, init?: RequestInit) => Promise<ProbeResult>
@@ -59,12 +64,20 @@ export const createAuditDetector = (config: AuditRunnerConfig): Detector => {
   let loadHandler: (() => void) | null = null
 
   const report = (finding: AuditFinding, at: number): void => {
+    const evidence = {
+      check: finding.check,
+      ...(finding.detail !== undefined ? { detail: finding.detail } : {}),
+      ...(finding.selector !== undefined ? { selector: finding.selector } : {}),
+      ...(finding.text !== undefined ? { text: finding.text } : {}),
+      ...(finding.source !== undefined ? { source: finding.source } : {}),
+      ...(finding.fix !== undefined ? { fix: finding.fix } : {}),
+    }
     book.report(createIssue(
       detector,
       finding.severity,
       finding.title,
       finding.description,
-      finding.detail !== undefined ? { check: finding.check, detail: finding.detail } : { check: finding.check },
+      evidence,
       at,
     ))
   }

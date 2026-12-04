@@ -49,6 +49,7 @@ import { CartPoller as BrokenCartPoller } from './shop/CartPoller'
 import { CartPoller as FixedCartPoller } from './shop/fixed/CartPoller'
 
 import { Intro } from './shop/Intro'
+import { SlopStrip } from './shop/SlopStrip'
 import { SplitStory } from './shop/SplitStory'
 import { Newsletter } from './shop/Newsletter'
 import { Footer } from './shop/Footer'
@@ -86,6 +87,7 @@ export const App = () => {
       <Header search={<ProductSearch />} findableFixed={findable} />
       <ShippingNotice />
       <Hero findableFixed={findable} />
+      <SlopStrip />
       <Intro />
       <ProductGrid findableFixed={findable} />
       <SplitStory />

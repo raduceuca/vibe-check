@@ -25,6 +25,7 @@ describe('VibeCheckEngine — console teardown', () => {
       largeImages: false,
       webEssentials: false,
       heavyLibrary: false,
+      slop: false,
     },
   }
 

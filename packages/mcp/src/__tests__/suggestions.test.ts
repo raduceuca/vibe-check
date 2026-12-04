@@ -118,6 +118,17 @@ const REAL_EVIDENCE: ReadonlyArray<{
   { detector: 'heavy-library', evidence: { library: 'Moment', packageName: 'moment', bundleSizeKB: 290, knownIssues: ['no tree-shaking'] }, expected: ['Moment', '290'] },
   { detector: 'seo', evidence: { check: 'og-image-missing', detail: '' }, expected: ['og:image'] },
   { detector: 'aeo', evidence: { check: 'ai-crawlers-blocked', detail: 'gptbot' }, expected: ['robots.txt'] },
+  {
+    detector: 'slop',
+    evidence: {
+      check: 'eyebrow-label',
+      selector: '#kicker',
+      text: 'INTRODUCING',
+      source: 'https://contralabs.com/research/frontier-design-benchmark',
+      fix: 'Remove the label.',
+    },
+    expected: ['#kicker', 'INTRODUCING', 'Remove the label.'],
+  },
 ]
 
 describe('getSuggestion — no evidence-key drift', () => {

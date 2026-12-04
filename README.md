@@ -101,12 +101,12 @@ surface but replays a canned timeline of snapshots and issues.
 
 ## The widget, tab by tab
 
-The overlay is six tabs. A **wording toggle** (Settings) switches every label and
+The overlay is seven tabs. A **wording toggle** (Settings) switches every label and
 fix prompt between *technical* voice and plain-language *vibe* voice, and a light
 theme is available.
 
-- **Monitor** — live FPS lifeline, Web Vitals (LCP/INP/CLS), memory, and the SEO/AEO
-  audit scores at a glance.
+- **Monitor** — live FPS lifeline, Web Vitals (LCP/INP/CLS), memory, and the SEO, AEO,
+  and slop audit scores at a glance.
 - **Agent** — the durable issue queue (to fix / in progress / fixed). **Copy prompt**
   only copies text. **Send to agent** queues the issue for the agent session that
   owns the project and says whether that session has received it yet. Agent
@@ -119,6 +119,9 @@ theme is available.
   headings, alt text, sitemap/robots, …) scored as a pass rate.
 - **AEO** — answer-engine / AI-agent readiness (structured data, `llms.txt`,
   content-without-JS, AI-crawler access, MCP discovery, …).
+- **Slop**: generic AI look. Small caps labels, accent words in headlines,
+  numbered sections, cards everywhere, arrow habits, and a short list of
+  template tells. Scored like SEO and AEO: 100 means no tells fired.
 - **Prompts** — a library of proactive audit prompts (full performance scan, bundle
   diet, memory-leak hunt, image optimization, console cleanup) to copy before any
   issue is even detected.
@@ -143,8 +146,8 @@ Browser/project B  -----------^             MCP bridge  <-  agent session B
    vitals, resources, console output.
 2. **Detectors** analyze snapshots for problems — DOM bloat, duplicate requests,
    memory leaks, layout thrashing, unoptimized/large images, console spam, heavy
-   libraries, plus the SEO and AEO audits. (Full reference: [core README](./packages/core#detectors).)
-3. **React** renders the six-tab overlay over live metrics, detected issues, and
+   libraries, plus the SEO, AEO, and AI-slop audits. (Full reference: [core README](./packages/core#detectors).)
+3. **React** renders the seven-tab overlay over live metrics, detected issues, and
    audits.
 4. The long-running local **hub** receives project-tagged snapshots and dispatches.
    A short-lived stdio **MCP bridge** connects each agent client to that hub.
@@ -305,6 +308,76 @@ pnpm lint            # TypeScript type-check
 pnpm test:coverage   # Coverage report across every package (root vitest projects)
 pnpm gen:docs        # Regenerate the detector reference in the READMEs + skill
 ```
+
+## AI slop report
+
+The `slop` detector is deterministic. It does not call a model. Each failed rule becomes one issue, and the issue evidence is enough to rebuild a portable report. `buildSlopReport` in `@wcgw/vibe-check-core` does that. The score matches the SEO and AEO audits: a pass rate from 0 to 100, where 100 means no tells fired. A contamination-style reading is `100 - score`.
+
+Schema id: `vibecheck.slop.v1`.
+
+```json
+{
+  "$id": "vibecheck.slop.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "score", "criteria", "tells"],
+  "properties": {
+    "schema": { "const": "vibecheck.slop.v1" },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Cleanliness pass rate. 100 means every rule passed."
+    },
+    "criteria": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many rules were evaluated."
+    },
+    "tells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "description", "source", "selector", "text", "suggestion"],
+        "properties": {
+          "id": { "type": "string", "description": "Rule id. Same as issue evidence.check." },
+          "severity": { "enum": ["info", "warning", "error", "critical"] },
+          "description": { "type": "string" },
+          "source": { "type": "string", "format": "uri", "description": "Primary published source for the rule." },
+          "selector": { "type": "string", "description": "CSS selector for the first matching element." },
+          "text": { "type": "string", "description": "Visible text of that element." },
+          "suggestion": { "type": "string", "description": "Fix written for a coding agent." }
+        }
+      }
+    }
+  }
+}
+```
+
+Example:
+
+```json
+{
+  "schema": "vibecheck.slop.v1",
+  "score": 92,
+  "criteria": 13,
+  "tells": [
+    {
+      "id": "eyebrow-label",
+      "severity": "warning",
+      "description": "A short line of spaced capitals sits above a heading and repeats the heading.",
+      "source": "https://contralabs.com/research/frontier-design-benchmark",
+      "selector": "#kicker",
+      "text": "INTRODUCING",
+      "suggestion": "Remove the label. Let the heading name the section."
+    }
+  ]
+}
+```
+
+Filter MCP issues with `detector` set to `slop`. `get_fix_suggestions` returns the same fix. The rule list, sources, and known false positives are in the [core README](./packages/core#detectors).
 
 ## License
 

@@ -192,6 +192,7 @@ export interface VibeCheckConfig {
     readonly heavyLibrary: boolean
     readonly seo: boolean
     readonly aeo: boolean
+    readonly slop: boolean
   }
 }
 
@@ -212,5 +213,6 @@ export const DEFAULT_CONFIG: VibeCheckConfig = {
     heavyLibrary: true,
     seo: true,
     aeo: true,
+    slop: true,
   },
 }
