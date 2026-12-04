@@ -32,7 +32,7 @@ const POSITIVE: Record<string, Fixture> = {
     </section>
   `),
   'italic-headline': html(`
-    <h1 id="hero" style="color:rgb(0,0,0);font-style:normal">Ship faster with <em id="accent">clarity</em> today</h1>
+    <h1 id="hero" style="color:rgb(0,0,0);font-style:normal">Ship faster with <em id="accent" style="font-style:italic">clarity</em> today</h1>
   `),
   'numbered-sections': html(`
     <p id="n1">01</p><h2>Approach</h2>
@@ -228,6 +228,64 @@ describe('slop rules', () => {
       const rule = SLOP_RULES.find((item) => item.id === id)!
       expect(rule.check()).toEqual([])
     }
+  })
+
+  it('does not treat a normal-styled em as an italic accent', () => {
+    document.body.innerHTML = '<h1 style="font-style:normal">Meet <em style="font-style:normal">Product</em> today</h1>'
+    const rule = SLOP_RULES.find((item) => item.id === 'italic-headline')!
+    expect(rule.check()).toEqual([])
+  })
+
+  it('accepts 01 02 03 nested inside headings', () => {
+    document.body.innerHTML = `
+      <h2><span id="n1">01</span> Research</h2>
+      <h2><span id="n2">02</span> Build</h2>
+      <h2><span id="n3">03</span> Ship</h2>
+    `
+    const hits = SLOP_RULES.find((item) => item.id === 'numbered-sections')!.check()
+    expect(hits.map((hit) => hit.text)).toEqual(['01', '02', '03'])
+  })
+
+  it('does not treat unequal fr tracks or a six-column repeat as three equal columns', () => {
+    const rule = SLOP_RULES.find((item) => item.id === 'three-column-features')!
+    const cells = feature('Fast') + feature('Clear') + feature('Quiet')
+    document.body.innerHTML = `<div style="display:grid;grid-template-columns:1fr 2fr 1fr">${cells}</div>`
+    expect(rule.check()).toEqual([])
+    document.body.innerHTML = `<div style="display:grid;grid-template-columns:repeat(3, 100px 200px)">${cells}</div>`
+    expect(rule.check()).toEqual([])
+  })
+
+  it('ignores a hidden hero and still checks a later visible one', () => {
+    document.body.innerHTML = `
+      <div hidden><h1>Unlock your workflow</h1></div>
+      <section><h1>Mugs that hold the heat</h1><p>Stoneware for long calls.</p></section>
+    `
+    expect(SLOP_RULES.find((item) => item.id === 'generic-hero')!.check()).toEqual([])
+  })
+
+  it('names body when the purple gradient is on the document body', () => {
+    document.body.style.backgroundImage = 'linear-gradient(90deg, #6366f1, #a855f7)'
+    document.body.innerHTML = '<p id="page">A page</p>'
+    const hits = SLOP_RULES.find((item) => item.id === 'purple-gradient')!.check()
+    expect(hits[0]?.selector).toBe('body')
+  })
+
+  it('keeps looking after a real Trusted by strip', () => {
+    document.body.innerHTML = `
+      <section>
+        <p>Trusted by teams</p>
+        <img alt="Stripe" src="/logos/stripe.svg">
+        <img alt="Notion" src="/logos/notion.svg">
+        <img alt="Vercel" src="/logos/vercel.svg">
+        <img alt="Linear" src="/logos/linear.svg">
+      </section>
+      <section>
+        <p id="fake">Trusted by partners</p>
+        <svg></svg><svg></svg><svg></svg><svg></svg>
+      </section>
+    `
+    const hits = SLOP_RULES.find((item) => item.id === 'trusted-by-placeholders')!.check()
+    expect(hits[0]?.selector).toBe('#fake')
   })
 })
 

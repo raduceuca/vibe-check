@@ -7,6 +7,7 @@ import {
   firstFamily,
   fontSizePx,
   inWidget,
+  isHidden,
   isInterFamily,
   isPurpleBlueGradient,
   letterSpacingEm,
@@ -60,7 +61,7 @@ export const checkItalicHeadline = (): readonly SlopHit[] => {
     const text = visibleText(el)
     if (text.length < 2 || text.length >= full.length) continue
     const cs = getComputedStyle(el)
-    const italic = !wholeItalic && (cs.fontStyle === 'italic' || el.tagName === 'EM' || el.tagName === 'I')
+    const italic = !wholeItalic && cs.fontStyle === 'italic'
     const colored = cs.color !== '' && head.color !== '' && cs.color !== head.color
     if (italic || colored) return [hit(el, text)]
   }
@@ -80,7 +81,8 @@ export const checkNumberedSections = (): readonly SlopHit[] => {
     if (!match) continue
     const nearHeading = el.nextElementSibling !== null && /^H[1-6]$/.test(el.nextElementSibling.tagName)
     const isHeading = /^H[2-4]$/.test(el.tagName)
-    if (!nearHeading && !isHeading) continue
+    const insideHeading = el.parentElement !== null && /^H[1-6]$/.test(el.parentElement.tagName)
+    if (!nearHeading && !isHeading && !insideHeading) continue
     const n = Number(match[1])
     if (!found.has(n)) found.set(n, hit(el, text))
   }
@@ -196,7 +198,7 @@ export const checkEmDashHeavy = (): readonly SlopHit[] => {
   while (walker.nextNode()) {
     const node = walker.currentNode
     const parent = node.parentElement
-    if (!parent || inWidget(parent) || parent.closest('pre, code, script, style, textarea')) continue
+    if (!parent || inWidget(parent) || isHidden(parent) || parent.closest('pre, code, script, style, textarea')) continue
     const text = node.textContent ?? ''
     let n = 0
     for (let i = 0; i < text.length; i += 1) if (text.charCodeAt(i) === EM_DASH.charCodeAt(0)) n += 1
@@ -218,11 +220,13 @@ const hasHeading = (el: Element): boolean => el.querySelector('h2, h3, h4') !== 
 const tracksLookEqual = (parts: readonly string[]): boolean => {
   if (parts.length !== 3) return false
   if (parts[0] === parts[1] && parts[1] === parts[2]) return true
+  // 1fr and 2fr are proportions. The one-pixel slack is only for resolved px
+  // tracks, where equal columns round a fraction apart.
+  if (!parts.every((part) => part.endsWith('px'))) return false
   const nums = parts.map((part) => parseFloat(part))
   if (nums.some((n) => !Number.isFinite(n))) return false
   const max = Math.max(nums[0]!, nums[1]!, nums[2]!)
   const min = Math.min(nums[0]!, nums[1]!, nums[2]!)
-  // Subpixel layout rounds equal 1fr tracks a fraction of a pixel apart.
   return max - min <= 1
 }
 
@@ -234,7 +238,8 @@ const equalThreeTracks = (el: Element): boolean => {
     : /display:\s*grid/i.test(inline) ? 'grid' : ''
   const display = cs.display === 'grid' || cs.display === 'inline-grid' ? cs.display : inlineDisplay
   if (display !== 'grid' && display !== 'inline-grid') return false
-  if (/grid-template-columns:\s*repeat\(\s*3\s*,/i.test(inline)) return true
+  // repeat(3, 1fr) is three columns. repeat(3, 100px 200px) is six.
+  if (/grid-template-columns:\s*repeat\(\s*3\s*,\s*(?:minmax\([^)]*\)|[\d.]+[a-z%]*)\s*\)/i.test(inline)) return true
   if (/grid-template-columns:\s*(?:1fr\s+){2}1fr\b/i.test(inline)) return true
   const inlineCols = inline.match(/grid-template-columns:\s*([^;]+)/i)?.[1] ?? ''
   const inlineParts = inlineCols.trim().split(/\s+/).filter((part) => part.length > 0)
@@ -296,12 +301,13 @@ const GENERIC_ALT = /^(logo|placeholder|client|company|brand|partner|image)(\s*\
 const PLACEHOLDER_SRC = /placeholder|placehold\.co|picsum|dummyimage|via\.placeholder|placekitten|fakeimg|unsplash\.com\/random/i
 
 const isPlaceholderLogo = (el: Element): boolean => {
-  if (el.tagName === 'IMG') {
+  const name = el.localName
+  if (name === 'img') {
     const alt = (el.getAttribute('alt') ?? '').trim()
     const src = el.getAttribute('src') ?? ''
     return alt === '' || GENERIC_ALT.test(alt) || PLACEHOLDER_SRC.test(src)
   }
-  if (el.tagName === 'SVG') {
+  if (name === 'svg') {
     const label = (el.getAttribute('aria-label') ?? el.querySelector('title')?.textContent ?? '').trim()
     return label === '' || GENERIC_ALT.test(label)
   }
@@ -309,15 +315,17 @@ const isPlaceholderLogo = (el: Element): boolean => {
 }
 
 export const checkTrustedByPlaceholders = (): readonly SlopHit[] => {
-  const label = pageElements('p, h2, h3, span, figcaption, div').find((el) => {
+  const labels = pageElements('p, h2, h3, span, figcaption, div').filter((el) => {
     const text = visibleText(el)
     return text.length > 0 && text.length < 60 && TRUSTED.test(text) && el.querySelectorAll('*').length < 4
   })
-  if (!label) return []
-  const region = label.closest('section, footer, header') ?? label.parentElement
-  if (!region) return []
-  const logos = Array.from(region.querySelectorAll('img, svg')).filter((el) => !inWidget(el))
-  const placeholders = logos.filter(isPlaceholderLogo)
-  if (logos.length < 4 || placeholders.length < 3) return []
-  return [hit(label, visibleText(label))]
+  for (const label of labels) {
+    const region = label.closest('section, footer, header') ?? label.parentElement
+    if (!region) continue
+    const logos = Array.from(region.querySelectorAll('img, svg')).filter((el) => !inWidget(el) && !isHidden(el))
+    const placeholders = logos.filter(isPlaceholderLogo)
+    if (logos.length < 4 || placeholders.length < 3) continue
+    return [hit(label, visibleText(label))]
+  }
+  return []
 }

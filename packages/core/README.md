@@ -183,7 +183,18 @@ of snapshots + issues instead of reading live collectors.
 - `getIssues(): readonly VibeIssue[]` — current issues from all enabled detectors
 - `clearIssues(): void` — clear the issues buffer on every detector
 - `onSnapshot(cb): () => void` — subscribe to snapshot updates (fires every 500ms). Returns an unsubscribe function.
-- `buildSlopReport(issues): SlopReport` — portable `vibecheck.slop.v1` document for the slop issues in a list.
+
+### `buildSlopReport`
+
+Package export, not an engine method.
+
+```ts
+import { buildSlopReport } from '@wcgw/vibe-check-core'
+
+const report = buildSlopReport(engine.getIssues())
+```
+
+`report` is a `vibecheck.slop.v1` document for the slop issues in that list.
 
 ### Types
 

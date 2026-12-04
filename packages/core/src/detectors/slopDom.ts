@@ -10,8 +10,31 @@ export interface SlopHit {
 
 export const inWidget = (el: Element): boolean => el.closest(WIDGET) !== null
 
+// Hidden copy is not a tell. Walk ancestors because a display:none parent hides
+// its children even when the child's own display is not none.
+export const isHidden = (el: Element): boolean => {
+  let node: Element | null = el
+  while (node) {
+    if (node.hasAttribute('hidden') || node.getAttribute('aria-hidden') === 'true') return true
+    const style = getComputedStyle(node)
+    if (style.display === 'none' || style.visibility === 'hidden') return true
+    node = node.parentElement
+  }
+  return false
+}
+
+const textOf = (node: Node, root: Element): string => {
+  if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? ''
+  if (node.nodeType !== Node.ELEMENT_NODE) return ''
+  const el = node as Element
+  if (el !== root && (inWidget(el) || isHidden(el))) return ''
+  let out = ''
+  for (const child of el.childNodes) out += textOf(child, root)
+  return out
+}
+
 export const visibleText = (el: Element): string =>
-  (el.textContent ?? '').replace(/\s+/g, ' ').trim()
+  textOf(el, el).replace(/\s+/g, ' ').trim()
 
 export const clipText = (text: string, max = 140): string => {
   const clean = text.replace(/"/g, "'").replace(/\s+/g, ' ').trim()
@@ -23,6 +46,7 @@ export const selectorFor = (el: Element): string => {
     const id = typeof CSS !== 'undefined' && typeof CSS.escape === 'function' ? CSS.escape(el.id) : el.id
     return `#${id}`
   }
+  if (el === document.body) return 'body'
   const parts: string[] = []
   let node: Element | null = el
   while (node && node !== document.body && node.parentElement && parts.length < 4) {
@@ -59,11 +83,14 @@ export const firstFamily = (stack: string): string => {
 
 export const isInterFamily = (name: string): boolean => name === 'inter' || name === 'inter var'
 
+// CSS Color 3 keywords, not framework palette tokens. Computed styles usually
+// arrive as rgb(); these names only matter when a gradient string still says
+// the keyword. CSS indigo is a purple, so it must not count as a blue stop.
 const NAMED_RGB: Readonly<Record<string, readonly [number, number, number]>> = {
-  blue: [59, 130, 246],
-  indigo: [99, 102, 241],
-  purple: [168, 85, 247],
-  violet: [139, 92, 246],
+  blue: [0, 0, 255],
+  indigo: [75, 0, 130],
+  purple: [128, 0, 128],
+  violet: [238, 130, 238],
   blueviolet: [138, 43, 226],
   mediumslateblue: [123, 104, 238],
   mediumpurple: [147, 112, 219],
@@ -169,9 +196,13 @@ export const isPurpleBlueGradient = (value: string): boolean => {
 
 export const paintValue = (el: Element): string => {
   const image = getComputedStyle(el).backgroundImage
-  const computed = image && image !== 'none' ? image : ''
-  return `${computed} ${el.getAttribute('style') ?? ''}`
+  if (image && image !== 'none') return image
+  // An explicit computed `none` won the cascade. Do not resurrect an inline
+  // gradient that a stylesheet overrode. Empty means the engine did not resolve
+  // a value, which is when the inline declaration is the only signal.
+  if (image === 'none') return ''
+  return el.getAttribute('style') ?? ''
 }
 
 export const pageElements = (selector: string): readonly Element[] =>
-  Array.from(document.querySelectorAll(selector)).filter((el) => !inWidget(el))
+  Array.from(document.querySelectorAll(selector)).filter((el) => !inWidget(el) && !isHidden(el))
