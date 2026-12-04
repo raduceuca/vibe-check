@@ -80,6 +80,11 @@ export {
   shouldRetryAfterToolError,
 } from './agentPolicy.js'
 export type { NonRetryableAgentCode } from './agentPolicy.js'
+export {
+  nextActionAfterError,
+  reportDispatch,
+  reportVerification,
+} from './agentReport.js'
 export { MCP_TOOL_CATALOG, MCP_TOOL_NAMES, getMcpToolDescriptor } from './toolCatalog.js'
 export type { McpToolDescriptor, McpToolName, McpToolParam } from './toolCatalog.js'
 

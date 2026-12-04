@@ -92,7 +92,8 @@ describe('copyable version pins match the package that ships', () => {
     const { documents, stale } = await findStaleVersionPins(fileURLToPath(new URL('../../', import.meta.url)), version)
 
     expect(documents).toContain('README.md')
-    expect(documents).toContain('skills/vibe-check/SKILL.md')
+    // Product skill was removed by agent-docs ablation; pins live in READMEs.
+    expect(documents).not.toContain('skills/vibe-check/SKILL.md')
     expect(stale).toEqual([])
   })
 })

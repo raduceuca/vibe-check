@@ -1,5 +1,6 @@
-// Generates the detector / per-check reference block shared by core/README.md
-// and skills/vibe-check/SKILL.md from the single sources of truth:
+// Generates the detector / per-check reference block in core/README.md (and
+// skills/vibe-check/SKILL.md when that file still exists) from the single
+// sources of truth:
 //   • the protocol's DETECTOR_NAMES (which detectors exist)
 //   • each detector's own threshold constants (at what values they fire)
 //   • the seo/aeo/web-essentials check lists (what each audit checks)
@@ -10,7 +11,7 @@
 // protocol but not described here, the script throws — turning doc drift into a
 // hard failure.
 
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
@@ -162,5 +163,7 @@ const rewrite = (path) => {
 }
 
 rewrite(join(coreDir, 'README.md'))
-rewrite(join(repoRoot, 'skills', 'vibe-check', 'SKILL.md'))
+const skillPath = join(repoRoot, 'skills', 'vibe-check', 'SKILL.md')
+if (existsSync(skillPath)) rewrite(skillPath)
+else console.log(`skipped missing ${skillPath}`)
 console.log(`\n${detectorNames.length} detectors, ${seoChecks.length} SEO + ${aeoChecks.length} AEO + ${webChecks.length} web-essentials + ${slopRules.length} slop checks documented.`)
