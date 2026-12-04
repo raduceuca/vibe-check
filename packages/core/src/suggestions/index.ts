@@ -1,4 +1,5 @@
 import type { DetectorName, VibeIssue, EvidenceFor } from '../types.js'
+import { slopRuleById } from '../detectors/slopRules.js'
 
 // ── Types ───────────────────────────────────────────────────────────────────
 
@@ -467,6 +468,33 @@ Evidence: ${JSON.stringify(e)}`,
       }
     },
   },
+
+  'slop': {
+    technical: (e, issue) => ({
+      title: issue.title,
+      explanation: issue.description,
+      prompt: `${issue.title}
+
+${issue.description}
+
+Where: ${e.selector}
+Text: "${e.text}"
+Source: ${e.source}
+
+Fix: ${e.fix}
+
+Evidence: ${JSON.stringify(e)}`,
+    }),
+    vibe: (e, issue) => {
+      const rule = slopRuleById(e.check)
+      const title = rule?.vibeTitle ?? issue.title
+      return {
+        title,
+        explanation: rule?.vibeExplanation ?? issue.description,
+        prompt: `This page has a generic pattern: ${title}. ${e.fix} It shows up at ${e.selector} ("${e.text}").`,
+      }
+    },
+  },
 }
 
 // ── Public API ──────────────────────────────────────────────────────────────
@@ -495,7 +523,7 @@ export const getAgentPrompt = (issues: readonly VibeIssue[], mode: SuggestionMod
   if (issues.length === 0) return ''
 
   const header = mode === 'technical'
-    ? '# Issues detected by vibe check\n\nFix the following in priority order (performance, search visibility, and AI readiness):\n'
+    ? '# Issues detected by vibe check\n\nFix the following in priority order (performance, search visibility, AI readiness, and generic AI look):\n'
     : "# Issues found on your page\n\nHere's what to fix, most important first:\n"
 
   const issuePrompts = issues.map((issue, i) => {

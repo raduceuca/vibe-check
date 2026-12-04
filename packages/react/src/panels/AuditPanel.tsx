@@ -6,7 +6,7 @@ import type {
   SuggestionMode,
   VibeIssue,
 } from '@wcgw/vibe-check-core'
-import { SEO_CRITERIA_COUNT, AEO_CRITERIA_COUNT } from '@wcgw/vibe-check-core'
+import { SEO_CRITERIA_COUNT, AEO_CRITERIA_COUNT, SLOP_CRITERIA_COUNT } from '@wcgw/vibe-check-core'
 import type { TrackedIssue } from '../store/issueStore.js'
 import { T } from '../tokens.js'
 import { getSuggestionCached } from './suggestionCache.js'
@@ -20,6 +20,7 @@ import { sectionLabelStyle } from './ui/SectionHeader.js'
 const CRITERIA_TOTAL: Partial<Record<DetectorName, number>> = {
   seo: SEO_CRITERIA_COUNT,
   aeo: AEO_CRITERIA_COUNT,
+  slop: SLOP_CRITERIA_COUNT,
 }
 
 // Shared panel for the audit tabs (SEO, AEO) — lists the findings from one

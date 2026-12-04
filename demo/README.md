@@ -87,3 +87,4 @@ smaller JPEG stand-ins with `srcset` and dimensions instead.
 | Clean | console.log every 300ms; bare `<head>` | console-spam, web-essentials |
 | Findable | `Vite + React` title, two h1s, empty alts, "Click here" | seo |
 | Quotable | no JSON-LD / main / llms / markdown; robots block GPTBot | aeo |
+| Look | Stock landing strip: eyebrows, numbered sections, cards, arrows, purple gradient, emoji bullets, em dashes, placeholder logos | slop |

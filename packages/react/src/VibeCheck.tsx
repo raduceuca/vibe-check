@@ -178,10 +178,13 @@ export const VibeCheck = memo(({
   const aeoCount = actionableWorkflowIssues
     ? actionableWorkflowIssues.filter((item) => item.issue.detector === 'aeo').length
     : tracked.filter((t) => t.issue.detector === 'aeo' && t.status === 'new').length
+  const slopCount = actionableWorkflowIssues
+    ? actionableWorkflowIssues.filter((item) => item.issue.detector === 'slop').length
+    : tracked.filter((t) => t.issue.detector === 'slop' && t.status === 'new').length
   // Stable identity so React.memo(BottomNav) skips re-render on pure FPS ticks.
   const navCounts = useMemo(
-    () => ({ agent: activeCount, seo: seoCount, aeo: aeoCount }),
-    [activeCount, seoCount, aeoCount],
+    () => ({ agent: activeCount, seo: seoCount, aeo: aeoCount, slop: slopCount }),
+    [activeCount, seoCount, aeoCount, slopCount],
   )
 
   if (!enabled || !portalHost) return null
@@ -328,6 +331,27 @@ export const VibeCheck = memo(({
                 vibeSubtitle="Whether ChatGPT, Perplexity & Claude can read and recommend this page."
                 emptyLabel="AI-ready — every check passes"
                 vibeEmptyLabel="Ready for AI assistants to read and cite"
+                mode={mode}
+                copiedId={copiedId}
+                onCopy={copy}
+                beaconStatus={beaconStatus}
+                onDispatch={handleDispatch}
+                onMarkSent={handleMarkSent}
+              />
+            </div>
+          )}
+
+          {activeView === 'slop' && (
+            <div style={{ animation: `vc-fade-in ${T.durationFast} ${T.ease}` }}>
+              <AuditPanel
+                tracked={tracked}
+                detector="slop"
+                heading="AI slop"
+                vibeHeading="Generic look"
+                subtitle="Stock patterns that make a page look generated. The score counts checks that passed. 100 means none of them fired."
+                vibeSubtitle="Stock patterns that make a page look generated. 100 means none fired."
+                emptyLabel="No stock patterns on this page"
+                vibeEmptyLabel="Nothing here looks generated"
                 mode={mode}
                 copiedId={copiedId}
                 onCopy={copy}

@@ -6,20 +6,21 @@ All UI is inline-styled (no CSS files), renders at a high z-index, ships a dark 
 
 ![VibeCheck widget on the demo page](https://raw.githubusercontent.com/raduceuca/vibe-check/main/docs/screenshots/hero.png)
 
-## What you get — six tabs
+## What you get — seven tabs
 
 | Tab | What it shows |
 |---|---|
-| **Monitor** | Live FPS lifeline, Web Vitals, memory, console counts, SEO/AEO scores, active problems, and a compact persisted impact summary. |
+| **Monitor** | Live FPS lifeline, Web Vitals, memory, console counts, SEO/AEO/slop scores, active problems, and a compact persisted impact summary. |
 | **Agent** | The durable fix queue — every detected problem split across *to fix / in progress / fixed*, plus the full project impact card. Agent pickup, browser verification, and regressions persist per project. |
 | **SEO** | Search-visibility audit — a 0–100 score over the SEO criteria, each failing check expandable with **Send to agent** and **Copy prompt** actions. |
 | **AEO** | AI-answer-readiness audit (Answer Engine Optimization) — same shape as SEO, with **Send to agent** on every finding. |
+| **Slop** | Generic AI look. Same score shape as SEO. Each tell names the element and the text, with **Send to agent** on every finding. |
 | **Prompts** | A library of proactive prompts to ask your AI agent, each copy-to-clipboard. |
 | **Settings** | Wording, markers, theme, history, collapsed/expanded placement, MCP status, impact Markdown/JSON export, and a separate two-step impact reset. |
 
 On-page **annotation markers** point a badge at the actual offending DOM element (oversized images, heavy libraries, …); click one for an in-place popover with the same **Send to agent**, **Copy prompt**, and resolve actions.
 
-Every detected issue uses this shared action row in the Agent, SEO, AEO, and
+Every detected issue uses this shared action row in the Agent, SEO, AEO, Slop, and
 annotation views. **Prompts** remains copy-only because it contains proactive
 ideas rather than detected issues with evidence to send through MCP.
 

@@ -51,7 +51,7 @@ const descMax = num('seo.ts', 'DESC_MAX')
 
 // ── Derive lists from source ─────────────────────────────────────────────────
 
-const protocolSrc = read(join(repoRoot, 'packages', 'protocol', 'src', 'index.ts'))
+const protocolSrc = read(join(repoRoot, 'packages', 'protocol', 'src', 'enums.ts'))
 const namesBlock = protocolSrc.match(/DETECTOR_NAMES\s*=\s*\[([\s\S]*?)\]\s*as const/)
 if (!namesBlock) throw new Error('DETECTOR_NAMES not found in protocol')
 const detectorNames = [...namesBlock[1].matchAll(/'([^']+)'/g)].map((m) => m[1])
@@ -75,6 +75,20 @@ const aeoChecks = findings('aeo.ts', 'check')
 const webChecks = findings('webEssentials.ts', 'id')
 const heavyCount = [...read(join(detectorsDir, 'heavyLibrary.ts')).matchAll(/packageName:\s*'/g)].length
 
+// Slop rules live in slopRules.ts as data. Source URLs are named constants.
+const slopSrc = read(join(detectorsDir, 'slopRules.ts'))
+const slopConstants = Object.fromEntries(
+  [...slopSrc.matchAll(/const\s+([A-Z0-9_]+)\s*=\s*'([^']+)'/g)].map((m) => [m[1], m[2]]),
+)
+const slopRules = []
+const slopRe = /id:\s*'([^']+)',\s*title:\s*'([^']+)',[\s\S]*?source:\s*([A-Z0-9_]+),[\s\S]*?caveat:\s*'([^']*)',/g
+for (const m of slopSrc.matchAll(slopRe)) {
+  const source = slopConstants[m[3]]
+  if (!source) throw new Error(`slop rule "${m[1]}" source ${m[3]} is not a URL constant`)
+  slopRules.push({ id: m[1], title: m[2], source, caveat: m[4] })
+}
+if (slopRules.length === 0) throw new Error('no slop rules parsed from slopRules.ts')
+
 // ── Detector table (validated against DETECTOR_NAMES) ────────────────────────
 
 const rows = {
@@ -91,6 +105,7 @@ const rows = {
   'heavy-library': { catches: 'Known heavy libraries and their pitfalls', threshold: `${heavyCount} library signatures` },
   'seo': { catches: 'Discoverability / search-visibility problems', threshold: `${seoChecks.length} checks (title ≤ ${titleMax}, description ≤ ${descMax} chars, …)` },
   'aeo': { catches: 'AI answer-engine / agent readiness', threshold: `${aeoChecks.length} checks` },
+  'slop': { catches: 'Generic AI look (stock patterns that read as generated)', threshold: `${slopRules.length} checks, score is a 0-100 pass rate` },
 }
 
 // Drift guard: every registered detector must be described, and vice versa.
@@ -113,7 +128,7 @@ ${detectorNames.map((n) => `| \`${n}\` | ${rows[n].catches} | ${rows[n].threshol
 
 ### Audit checks
 
-The \`seo\`, \`aeo\`, and \`web-essentials\` detectors each emit one issue per failed check.
+The \`seo\`, \`aeo\`, \`web-essentials\`, and \`slop\` detectors each emit one issue per failed check.
 
 #### Search visibility (\`seo\`) — ${seoChecks.length} checks
 
@@ -125,7 +140,13 @@ ${list(aeoChecks)}
 
 #### Document essentials (\`web-essentials\`) — ${webChecks.length} checks
 
-${list(webChecks)}`
+${list(webChecks)}
+
+#### Generic AI look (\`slop\`): ${slopRules.length} checks
+
+The score is a cleanliness pass rate from 0 to 100. 100 means no tells fired. Each issue carries the rule id, the element selector, the text, the source URL, and a fix.
+
+${slopRules.map((c) => `- \`${c.id}\`: ${c.title}. Source: ${c.source}. False positive: ${c.caveat}`).join('\n')}`
 
 // ── Rewrite the marked region in each doc ────────────────────────────────────
 
@@ -142,4 +163,4 @@ const rewrite = (path) => {
 
 rewrite(join(coreDir, 'README.md'))
 rewrite(join(repoRoot, 'skills', 'vibe-check', 'SKILL.md'))
-console.log(`\n${detectorNames.length} detectors, ${seoChecks.length} SEO + ${aeoChecks.length} AEO + ${webChecks.length} web-essentials checks documented.`)
+console.log(`\n${detectorNames.length} detectors, ${seoChecks.length} SEO + ${aeoChecks.length} AEO + ${webChecks.length} web-essentials + ${slopRules.length} slop checks documented.`)

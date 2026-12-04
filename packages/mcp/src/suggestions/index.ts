@@ -515,6 +515,21 @@ ${info.fix}
 Discoverability checks determine whether search engines and social platforms can find, index, and correctly preview the page. They are quick, high-leverage wins — most are a single tag in the document <head>.`
   },
 
+  'slop': (e) => `## AI slop
+
+**What:** \`${e.check}\` on \`${e.selector}\`: "${e.text}"
+
+**Source:** ${e.source}
+
+**Evidence:**
+${formatEvidence(e)}
+
+### Fix
+${e.fix}
+
+### Why it matters
+Stock patterns make a page look generated. Replace the tell with something specific to this product. A figure in the source, if the description quotes one, is theirs, not a measurement of this page.`,
+
   'aeo': (e) => {
     const info = AEO_INFO[e.check] ?? { what: 'An AI-readiness check failed.', fix: 'Review this AEO finding.' }
     return `## AEO / AI-Readiness Issue

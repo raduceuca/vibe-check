@@ -14,6 +14,7 @@ import {
   createHeavyLibraryDetector,
   createSeoDetector,
   createAeoDetector,
+  createSlopDetector,
 } from '../index.js'
 
 // Guards the contract between the detector implementations and the shared
@@ -35,6 +36,7 @@ describe('detector ↔ protocol contract', () => {
     createHeavyLibraryDetector(),
     createSeoDetector(),
     createAeoDetector(),
+    createSlopDetector(),
   ]
 
   it('every detector name is a protocol DetectorName, and the sets match exactly', () => {

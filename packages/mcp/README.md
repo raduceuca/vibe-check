@@ -240,6 +240,21 @@ agent from silently selecting the wrong dev server.
 | `resolve_issue` | `project_id?`, `issue_id` | Ask browser evidence to verify an agent fix. |
 | `release_project` | — | Release this bridge session's current lease. |
 
+### Slop findings
+
+`get_detected_issues` accepts `detector: "slop"`. Each issue is one tell. `get_fix_suggestions` prints the fix for that issue. Evidence fields:
+
+| Field | Meaning |
+|---|---|
+| `check` | Rule id. |
+| `selector` | CSS selector for the first matching element. |
+| `text` | Visible text of that element. |
+| `source` | Primary published source for the rule. |
+| `fix` | Instruction for the coding agent. |
+| `detail` | Short locator. Includes a match count when the rule fired more than once. |
+
+The same fields are the `vibecheck.slop.v1` report. `buildSlopReport` in `@wcgw/vibe-check-core` builds it. The score is a cleanliness pass rate from 0 to 100. 100 means no tells fired. The schema is in the repo README.
+
 ## Browser HTTP API
 
 The public browser routes allow CORS and accept only browser-facing operations:

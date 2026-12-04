@@ -19,6 +19,7 @@ const allDetectorsOff: VibeCheckConfig['detectors'] = {
   heavyLibrary: false,
   seo: false,
   aeo: false,
+  slop: false,
 }
 
 // Mock all browser APIs that collectors/detectors need
@@ -136,6 +137,7 @@ describe('VibeCheckEngine', () => {
         heavyLibrary: false,
         seo: false,
         aeo: false,
+        slop: false,
       },
     })
 

@@ -18,7 +18,7 @@
 // Record<DetectorName, …> makes that class of drift a compile error.
 // ════════════════════════════════════════════════════════════════════════════
 
-import { AUDIT_DETECTORS, DETECTOR_NAMES, SEVERITIES } from './enums.js'
+import { AUDIT_DETECTORS, DETECTOR_NAMES } from './enums.js'
 import { MCP_PACKAGE_VERSION } from './version.generated.js'
 
 export { getIssueIdentity, getStableIssueKey, normalizePageUrl } from './issueIdentity.js'
@@ -69,6 +69,8 @@ export {
   safeDecodePathSegments,
 } from './hubSecurity.js'
 export type { HubErrorBody, HubErrorCode } from './hubSecurity.js'
+export { SLOP_REPORT_SCHEMA } from './slopReport.js'
+export type { SlopReport, SlopTell } from './slopReport.js'
 export { agentClientLabel, formatLeaseConflictMessage } from './lease.js'
 export { MCP_TOOL_CATALOG, MCP_TOOL_NAMES, getMcpToolDescriptor } from './toolCatalog.js'
 export type { McpToolDescriptor, McpToolName, McpToolParam } from './toolCatalog.js'
@@ -77,7 +79,8 @@ export type { McpToolDescriptor, McpToolName, McpToolParam } from './toolCatalog
 // The runtime arrays live in ./enums.ts (a leaf module) and are re-exported
 // above; the types are derived here so `DetectorName` etc. stay one source.
 
-export type Severity = (typeof SEVERITIES)[number]
+import type { Severity } from './enums.js'
+export type { Severity }
 export type DetectorName = (typeof DETECTOR_NAMES)[number]
 
 // ── Issue ───────────────────────────────────────────────────────────────────
@@ -193,6 +196,20 @@ export interface SeoEvidence {
   // Human-readable specifics, e.g. '72 chars' or '5 images'.
   readonly detail?: string
 }
+export interface SlopEvidence {
+  // AI-slop rule id. See SLOP_RULES in @wcgw/vibe-check-core.
+  readonly check: string
+  // CSS selector for the first matching element.
+  readonly selector: string
+  // Visible text of that element.
+  readonly text: string
+  // Primary published source for the rule.
+  readonly source: string
+  // Fix written for a coding agent. The suggestion templates print this.
+  readonly fix: string
+  // Short locator, including a match count when the rule fired more than once.
+  readonly detail?: string
+}
 export interface AeoEvidence {
   // Answer-engine / AI-agent readiness check that failed: 'llms-txt-missing',
   // 'content-requires-js', 'markdown-negotiation-missing', 'ai-crawlers-blocked',
@@ -225,6 +242,7 @@ export interface IssueEvidenceMap {
   readonly 'heavy-library': HeavyLibraryEvidence
   readonly 'seo': SeoEvidence
   readonly 'aeo': AeoEvidence
+  readonly 'slop': SlopEvidence
 }
 
 export type EvidenceFor<D extends DetectorName> = IssueEvidenceMap[D]
@@ -308,7 +326,7 @@ export interface ConsoleStats {
 /**
  * 'continuous' detectors observe the page all the time and retract an issue
  * once its condition has not recurred for their retention window. 'audit'
- * detectors (seo, aeo, web-essentials) run a discrete set of checks.
+ * detectors (seo, aeo, web-essentials, slop) run a discrete set of checks.
  */
 export type DetectorKind = 'continuous' | 'audit'
 
@@ -345,7 +363,7 @@ export interface DetectorRunStatus {
 
 export type AuditRunStatus = 'running' | 'complete' | 'incomplete'
 
-/** One audit pass of seo / aeo / web-essentials (site spec §1 P2). */
+/** One audit pass of seo / aeo / web-essentials / slop (site spec §1 P2). */
 export interface AuditRun {
   readonly detector: AuditDetectorName
   readonly status: AuditRunStatus
@@ -929,6 +947,6 @@ export interface Detector {
    * absence never verifies a fix.
    */
   getStatus?(): DetectorRunStatus
-  /** Since 0.4. Audit detectors only (seo, aeo, web-essentials); null before the first run. */
+  /** Since 0.4. Audit detectors only (seo, aeo, web-essentials, slop); null before the first run. */
   getAuditRun?(): AuditRun | null
 }

@@ -6,7 +6,12 @@ const evidenceString = (issue: VibeIssue, key: string): string => {
 }
 
 const detectorIdentity = (issue: VibeIssue): string => {
-  if (issue.detector === 'seo' || issue.detector === 'aeo' || issue.detector === 'web-essentials') {
+  if (
+    issue.detector === 'seo' ||
+    issue.detector === 'aeo' ||
+    issue.detector === 'web-essentials' ||
+    issue.detector === 'slop'
+  ) {
     return evidenceString(issue, 'check')
   }
   if (issue.detector === 'duplicate-requests') {

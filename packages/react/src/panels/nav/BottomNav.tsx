@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { SuggestionMode } from '@wcgw/vibe-check-core'
-import { Gauge, Wrench, MagnifyingGlass, Robot, Lightbulb, SlidersHorizontal } from '@phosphor-icons/react'
+import { Eye, Gauge, Wrench, MagnifyingGlass, Robot, Lightbulb, SlidersHorizontal } from '@phosphor-icons/react'
 import { T } from '../../tokens.js'
 import { Tabs, type TabItem } from '../ui/Tabs.js'
 import type { ViewTab } from '../types.js'
@@ -23,6 +23,7 @@ const TAB_CONFIG: readonly {
   { key: 'agent', label: 'Agent', vibeLabel: 'Fix' },
   { key: 'seo', label: 'SEO', vibeLabel: 'SEO', devTitle: 'SEO — search visibility' },
   { key: 'aeo', label: 'AEO', vibeLabel: 'AEO', devTitle: 'AEO — AI answer readiness (Answer Engine Optimization)' },
+  { key: 'slop', label: 'Slop', vibeLabel: 'Look', devTitle: 'Slop. generic AI look' },
   { key: 'prompts', label: 'Prompts', vibeLabel: 'Ask AI' },
   { key: 'settings', label: 'Settings', vibeLabel: 'Settings' },
 ]
@@ -53,6 +54,7 @@ const NavIcon = ({ name }: { name: ViewTab }) => {
     case 'agent': return <Wrench size={ICON_SIZE} weight="bold" />
     case 'seo': return <MagnifyingGlass size={ICON_SIZE} weight="bold" />
     case 'aeo': return <Robot size={ICON_SIZE} weight="bold" />
+    case 'slop': return <Eye size={ICON_SIZE} weight="bold" />
     case 'prompts': return <Lightbulb size={ICON_SIZE} weight="bold" />
     case 'settings': return <SlidersHorizontal size={ICON_SIZE} weight="bold" />
   }
@@ -62,7 +64,7 @@ interface BottomNavProps {
   readonly activeView: ViewTab
   readonly onSelect: (v: ViewTab) => void
   readonly mode: SuggestionMode
-  readonly counts: { readonly agent: number; readonly seo: number; readonly aeo: number }
+  readonly counts: { readonly agent: number; readonly seo: number; readonly aeo: number; readonly slop: number }
   readonly agentConnectionState: AgentDisplayState
   /** Wires the tabs to the panel body (role="tabpanel"); see Tabs. */
   readonly idBase?: string
@@ -74,6 +76,7 @@ export const BottomNav = ({ activeView, onSelect, mode, counts, agentConnectionS
     const count = tab.key === 'agent' ? counts.agent
       : tab.key === 'seo' ? counts.seo
       : tab.key === 'aeo' ? counts.aeo
+      : tab.key === 'slop' ? counts.slop
       : 0
     const labelText = mode === 'vibe' ? tab.vibeLabel : (tab.devTitle ?? tab.label)
     const countLabel = count > 0 ? `${labelText} (${count} issues)` : labelText
