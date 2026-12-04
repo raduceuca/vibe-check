@@ -1,0 +1,62 @@
+{
+  "A": {
+    "sha": "8471532a051f550cddbab62b11ee2985aedcfad3",
+    "replicates": [
+      {
+        "title": "eval-A1",
+        "taskId": "node:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3A32d4f269-8ec8-4e3d-8f73-8003d7e7182b",
+        "link": "[eval-A1](t3-thread://v2/4e8146f0-3807-4aab-80b5-deb854877dfd/thread:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3A32d4f269-8ec8-4e3d-8f73-8003d7e7182b)"
+      },
+      {
+        "title": "eval-A2",
+        "taskId": "node:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3Aed496641-8075-47c2-b69d-a320c1a89046",
+        "link": "[eval-A2](t3-thread://v2/4e8146f0-3807-4aab-80b5-deb854877dfd/thread:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3Aed496641-8075-47c2-b69d-a320c1a89046)"
+      },
+      {
+        "title": "eval-A3",
+        "taskId": "node:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3A8ae2d545-5fdf-4b13-92d6-975440db75f0",
+        "link": "[eval-A3](t3-thread://v2/4e8146f0-3807-4aab-80b5-deb854877dfd/thread:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3A8ae2d545-5fdf-4b13-92d6-975440db75f0)"
+      }
+    ]
+  },
+  "B": {
+    "sha": "76dc22eb0d8d5c3368c3a199a4b79ccf2790fa56",
+    "replicates": [
+      {
+        "title": "eval-B1",
+        "taskId": "node:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3A8bb7223d-b8a9-4a23-91a7-6b10818c130a",
+        "link": "[eval-B1](t3-thread://v2/4e8146f0-3807-4aab-80b5-deb854877dfd/thread:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3A8bb7223d-b8a9-4a23-91a7-6b10818c130a)"
+      },
+      {
+        "title": "eval-B2",
+        "taskId": "node:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3Ae32d86c4-e508-4d10-acb9-2d3580d01009",
+        "link": "[eval-B2](t3-thread://v2/4e8146f0-3807-4aab-80b5-deb854877dfd/thread:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3Ae32d86c4-e508-4d10-acb9-2d3580d01009)"
+      },
+      {
+        "title": "eval-B3",
+        "taskId": "node:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3Abdb9f9f7-baaf-40fd-9177-c40bc33ec539",
+        "link": "[eval-B3](t3-thread://v2/4e8146f0-3807-4aab-80b5-deb854877dfd/thread:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3Abdb9f9f7-baaf-40fd-9177-c40bc33ec539)"
+      }
+    ]
+  },
+  "C": {
+    "sha": "ed47def6f349b9fbcc858e68883b57df962b6863",
+    "replicates": [
+      {
+        "title": "eval-C1",
+        "taskId": "node:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3Af29ecaab-02f0-4165-b7c1-1f471bd04fdf",
+        "link": "[eval-C1](t3-thread://v2/4e8146f0-3807-4aab-80b5-deb854877dfd/thread:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3Af29ecaab-02f0-4165-b7c1-1f471bd04fdf)"
+      },
+      {
+        "title": "eval-C2",
+        "taskId": "node:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3A4811b963-22c3-4d54-aa41-52583b0d4b17",
+        "link": "[eval-C2](t3-thread://v2/4e8146f0-3807-4aab-80b5-deb854877dfd/thread:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3A4811b963-22c3-4d54-aa41-52583b0d4b17)"
+      },
+      {
+        "title": "eval-C3",
+        "taskId": "node:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3A3440fa4d-2829-4fe7-8681-a931e9901479",
+        "link": "[eval-C3](t3-thread://v2/4e8146f0-3807-4aab-80b5-deb854877dfd/thread:delegated-task:command%3Amcp%3A2393c322-ebca-44d0-a20b-67449acc02bb%3Adelegate-task%3A3440fa4d-2829-4fe7-8681-a931e9901479)"
+      }
+    ]
+  }
+}

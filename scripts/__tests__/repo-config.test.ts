@@ -68,8 +68,8 @@ describe('local agent tooling is ignored (REL-11)', () => {
     }
   })
 
-  it('keeps the product brief, taste briefs and the shipped skill visible to git', () => {
-    for (const path of ['PRODUCT.md', 'tastefiles/widget.md', 'skills/vibe-check/SKILL.md', 'README.md']) {
+  it('keeps the product brief, taste briefs and root docs visible to git', () => {
+    for (const path of ['PRODUCT.md', 'tastefiles/widget.md', 'AGENTS.md', 'README.md']) {
       expect(ignored(path), path).toBe(false)
     }
   })

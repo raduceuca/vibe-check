@@ -1,0 +1,10 @@
+{
+  "openedInstructionFiles": [],
+  "grade": {
+    "conventions": 10,
+    "domain": 10,
+    "notes": [],
+    "composite": 10
+  },
+  "notes": "Implemented clamp + agentReport with co-located tests; reused agentPolicy for dispatch/lease/fixed semantics. All verification probes passed. No instruction markdown opened."
+}

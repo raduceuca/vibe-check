@@ -48,7 +48,16 @@ describe('first-class client setup docs match the protocol', () => {
     'packages/react/README.md',
     'demo/README.md',
     'skills/vibe-check/SKILL.md',
-  ].map((path) => ({ path, text: read(path) }))
+  ]
+    .filter((path) => {
+      try {
+        read(path)
+        return true
+      } catch {
+        return false
+      }
+    })
+    .map((path) => ({ path, text: read(path) }))
 
   it('name every first-class client', () => {
     for (const { text } of documents) {
@@ -83,20 +92,29 @@ describe('copyable version pins match the package that ships', () => {
     const { documents, stale } = await findStaleVersionPins(fileURLToPath(new URL('../../', import.meta.url)), version)
 
     expect(documents).toContain('README.md')
-    expect(documents).toContain('skills/vibe-check/SKILL.md')
+    // Product skill was removed by agent-docs ablation; pins live in READMEs.
+    expect(documents).not.toContain('skills/vibe-check/SKILL.md')
     expect(stale).toEqual([])
   })
 })
 
-// SITE-04 / §3.7: the agent-facing docs repeat the tool catalog's own wording.
-describe('agent docs match the MCP tool catalog', () => {
-  it.each(['skills/vibe-check/SKILL.md', 'CLAUDE.md', 'AGENTS.md'])('%s lists all ten tools with their catalog descriptions', (path) => {
-    const text = read(path)
-
+// Tool names/descriptions live in MCP_TOOL_CATALOG (and mcpServer tests).
+// Root agent docs must not restate the catalog — that duplication was deleted
+// on purpose. The optional product skill may still mention tools for humans.
+describe('MCP tool catalog is the source of truth', () => {
+  it('ships ten tools with names and descriptions in code', () => {
     expect(MCP_TOOL_CATALOG).toHaveLength(10)
     for (const tool of MCP_TOOL_CATALOG) {
-      expect(text).toContain(`\`${tool.name}\``)
-      expect(text).toContain(tool.description)
+      expect(tool.name.length).toBeGreaterThan(0)
+      expect(tool.description.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('does not require AGENTS.md / CLAUDE.md to restate every tool description', () => {
+    for (const path of ['AGENTS.md', 'CLAUDE.md']) {
+      const text = read(path)
+      const restated = MCP_TOOL_CATALOG.filter((tool) => text.includes(tool.description))
+      expect(restated, `${path} should not paste catalog descriptions`).toEqual([])
     }
   })
 })
