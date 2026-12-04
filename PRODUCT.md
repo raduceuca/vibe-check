@@ -39,6 +39,7 @@ Plain product language is binding. Lead with: a perf + SEO overlay that sends on
 - Durable state lives in the project's `.vibecheck/state.json`.
 - Supported agents today: Codex, Claude Code, Cursor.
 - Public site (`apps/web`, vibecheck.wcgw.fun) and URL `/scan` exist as acquisition/docs; they are not the primary product surface.
+- Public site analytics (decided 2026-11-18): the site, not the product, runs Microsoft Clarity with a cookie banner. Clarity records from the first page view without cookies; `_clck` / `_clsk` are set only after a yes; ad storage is always denied (Consent API v2). Production builds only. Project ID lives in `apps/web/lib/site.ts`, the answer and `decide()` in `apps/web/lib/consent.ts`, copy in `apps/web/lib/privacyCopy.ts`, policy at `/privacy`.
 
 ## Capabilities and Constraints
 
@@ -48,7 +49,7 @@ Confirmed:
 - Thirteen detectors including SEO and AEO audits.
 - MCP tools include snapshot, issues, suggestions, `watch_for_issue`, verification, impact, leases.
 - Widget is React-only today; core is framework-agnostic.
-- Local-only: no hosted hub, no production RUM, no inventing traction or customer claims.
+- Local-only: no hosted hub, no production RUM, no inventing traction or customer claims. The installed packages talk only to the local hub; only the public site is tracked (Clarity, with consent).
 - MIT license (copyright WCGW, 2026).
 - Name: **VibeCheck** (product); npm `@wcgw/vibe-check*`.
 

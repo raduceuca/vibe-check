@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared'
 import { GITHUB_URL } from './site'
 import { SITE_VERSION } from './nav'
@@ -62,6 +63,12 @@ export const DocsSidebarFooter = () => (
           <span className="vc-side-label">GitHub</span>
           <ExtArrow />
         </a>
+      </li>
+      <li>
+        <Link className="vc-side-row vc-side-row-l0" href="/privacy">
+          <span className="vc-side-tick" aria-hidden="true" />
+          <span className="vc-side-label">Privacy</span>
+        </Link>
       </li>
     </ul>
     <div className="vc-side-footer">

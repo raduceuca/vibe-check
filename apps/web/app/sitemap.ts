@@ -21,7 +21,11 @@ const sitemap = (): MetadataRoute.Sitemap => {
     priority,
   })
 
-  const landing = [entry('/', 1, 'weekly'), entry('/fix', 0.9, 'weekly')]
+  const landing = [
+    entry('/', 1, 'weekly'),
+    entry('/fix', 0.9, 'weekly'),
+    entry('/privacy', 0.2, 'yearly'),
+  ]
   const categories = CATEGORY_META.map((c) => entry(`/fix/${c.key}`, 0.8, 'weekly'))
   const problems = ALL_PROBLEMS.map((p) => entry(`/fix/${p.slug}`, 0.7, 'monthly'))
   const variants = getFrameworkParams().map((v) =>

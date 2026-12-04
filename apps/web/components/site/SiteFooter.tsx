@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { SiteVersion } from '@/components/brand/NavigationBrand'
-import { GITHUB_URL } from '@/lib/site'
+import { CLARITY_ENABLED, GITHUB_URL } from '@/lib/site'
+import { ConsentReopen } from '@/components/site/ConsentBanner'
+import { CONSENT_COPY } from '@/lib/privacyCopy'
 import { SITE_VERSION } from '@/lib/nav'
 
 const FOOTER_LINKS = [
@@ -11,6 +13,7 @@ const FOOTER_LINKS = [
   { label: 'Examples', href: '/docs/examples' },
   { label: 'MCP tools', href: '/docs/reference/mcp-tools' },
   { label: 'llms.txt', href: '/llms.txt' },
+  { label: 'Privacy', href: '/privacy' },
   { label: 'Changelog', href: `${GITHUB_URL}/releases`, external: true },
   { label: 'GitHub', href: GITHUB_URL, external: true },
   { label: 'npm', href: 'https://www.npmjs.com/package/@wcgw/vibe-check', external: true },
@@ -35,6 +38,12 @@ export const SiteFooter = () => (
           )}
         </span>
       ))}
+      {CLARITY_ENABLED ? (
+        <span>
+          <span aria-hidden="true"> · </span>
+          <ConsentReopen className="vc-footer-button">{CONSENT_COPY.reopen}</ConsentReopen>
+        </span>
+      ) : null}
     </nav>
     <p className="vc-footer-byline">
       Made by{' '}
