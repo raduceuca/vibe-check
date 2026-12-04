@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-03-04",
+  "scope": "Agent-facing unstructured text (always-on, on-demand skills, architecture/spec markdown)",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 8192,
+      "role": "always-on-root",
+      "claims": [
+        { "claim": "Package table + one-line roles", "class": "restates-code", "action": "delete", "source": "packages/*/package.json" },
+        { "claim": "Commands cheat sheet", "class": "restates-code", "action": "delete", "source": "package.json#scripts" },
+        { "claim": "Data-flow / hub vs connect architecture", "class": "irreducible-judgment", "action": "keep-concise", "note": "Orientation not obvious from a single file" },
+        { "claim": "Package dependency chain", "class": "mechanically-enforceable", "action": "lint", "source": "scripts/check-agent-conventions.mjs" },
+        { "claim": "Core collectors/detectors/engine inventory", "class": "restates-code", "action": "delete", "source": "packages/core/src" },
+        { "claim": "React tabs/hooks inventory", "class": "restates-code", "action": "delete", "source": "packages/react/src" },
+        { "claim": "MCP CLI roles + origin allowlist", "class": "restates-code", "action": "delete", "source": "packages/mcp + hubSecurity.ts" },
+        { "claim": "Ten MCP tools with descriptions", "class": "restates-code", "action": "delete", "source": "packages/protocol/src/toolCatalog.ts" },
+        { "claim": "Lease / verify workflow phases", "class": "restates-code", "action": "delete", "source": "verification.ts + workflow tests; keep pointer" },
+        { "claim": "TypeScript strict / no any", "class": "mechanically-enforceable", "action": "lint", "source": "tsconfig + check-agent-conventions" },
+        { "claim": "Named arrow exports only", "class": "mechanically-enforceable", "action": "lint" },
+        { "claim": "Immutable patterns", "class": "irreducible-judgment", "action": "keep-one-line", "note": "Hard to lint fully without false positives" },
+        { "claim": "Core zero runtime deps / React peer 18+ / no CSS", "class": "mechanically-enforceable", "action": "lint" },
+        { "claim": "Co-located tests for collectors/detectors/tools", "class": "mechanically-enforceable", "action": "lint" },
+        { "claim": "Do not claim copied prompt delivered", "class": "mechanically-enforceable", "action": "typed-api", "source": "agentPolicy.isWidgetDispatchConfirmed" },
+        { "claim": "On lease-conflict do not retry in a loop", "class": "mechanically-enforceable", "action": "typed-api", "source": "agentPolicy.shouldRetryAfterToolError" },
+        { "claim": "Never type version literals", "class": "mechanically-enforceable", "action": "test", "source": "version-sync + release:validate" }
+      ]
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 8229,
+      "role": "always-on-root-duplicate",
+      "claims": [
+        { "claim": "Near-duplicate of AGENTS.md", "class": "restates-code", "action": "sync-lint", "note": "Keep as mirror; conventions check locksteps content" }
+      ]
+    },
+    {
+      "path": "skills/vibe-check/SKILL.md",
+      "bytes": 15071,
+      "role": "on-demand-product-skill",
+      "claims": [
+        { "claim": "Quick setup + install snippets", "class": "restates-code", "action": "candidate-delete-for-agents", "note": "Useful for humans; README already has it" },
+        { "claim": "Generated detector reference", "class": "restates-code", "action": "keep-generated-or-delete", "source": "gen:docs from detectors" },
+        { "claim": "MCP tool list + descriptions", "class": "restates-code", "action": "delete", "source": "MCP_TOOL_CATALOG" },
+        { "claim": "Workflow + lease/verify judgment", "class": "irreducible-judgment", "action": "keep-if-ablation-wins", "note": "Partially encoded in agentPolicy.ts" },
+        { "claim": "Configuration / hooks examples", "class": "restates-code", "action": "delete", "source": "package README" }
+      ]
+    },
+    {
+      "path": ".agents/skills/autofix/SKILL.md",
+      "bytes": 15477,
+      "role": "third-party-ignored",
+      "claims": [{ "claim": "CodeRabbit autofix workflow", "class": "irreducible-judgment", "action": "out-of-scope", "note": "gitignored via skills/autofix symlink (REL-11)" }]
+    },
+    {
+      "path": ".agents/skills/code-review/SKILL.md",
+      "bytes": 6818,
+      "role": "third-party-ignored",
+      "claims": [{ "claim": "CodeRabbit review workflow", "class": "irreducible-judgment", "action": "out-of-scope" }]
+    },
+    {
+      "path": "PRODUCT.md",
+      "bytes": 5278,
+      "role": "product-brief",
+      "claims": [{ "claim": "Positioning / users / success", "class": "irreducible-judgment", "action": "keep-for-humans", "note": "Not always-on agent root; design briefs" }]
+    },
+    {
+      "path": "packages/react/DESIGN.md",
+      "bytes": 4370,
+      "role": "design-sidecar",
+      "claims": [{ "claim": "Widget visual system", "class": "irreducible-judgment", "action": "keep-with-feature-branch", "note": "Untracked on widget redesign; not root agent prompt" }]
+    },
+    {
+      "path": "docs/superpowers/plans/*",
+      "bytes": 261994,
+      "role": "historical-plans",
+      "claims": [{ "claim": "Completed implementation plans", "class": "restates-code", "action": "archive-not-inject", "note": "Not always-on; do not put in system prompt" }]
+    },
+    {
+      "path": "docs/superpowers/specs/*",
+      "bytes": 99691,
+      "role": "historical-specs",
+      "claims": [{ "claim": "Completed design specs", "class": "restates-code", "action": "archive-not-inject" }]
+    },
+    {
+      "path": "handoff/**",
+      "bytes": 435165,
+      "role": "historical-handoff",
+      "claims": [{ "claim": "One-shot audit/handoff artifacts", "class": "restates-code", "action": "archive-not-inject" }]
+    },
+    {
+      "path": "tastefiles/*",
+      "bytes": 4182,
+      "role": "taste-briefs",
+      "claims": [{ "claim": "Site/video taste", "class": "irreducible-judgment", "action": "keep-for-design-work" }]
+    },
+    {
+      "path": ".cursor/rules",
+      "bytes": 0,
+      "role": "missing",
+      "claims": [{ "claim": "No cursor rules in repo", "class": "n/a", "action": "none" }]
+    }
+  ]
+}

@@ -72,6 +72,14 @@ export type { HubErrorBody, HubErrorCode } from './hubSecurity.js'
 export { SLOP_REPORT_SCHEMA } from './slopReport.js'
 export type { SlopReport, SlopTell } from './slopReport.js'
 export { agentClientLabel, formatLeaseConflictMessage } from './lease.js'
+export {
+  NON_RETRYABLE_AGENT_CODES,
+  canReportIssueFixed,
+  isNonRetryableAgentCode,
+  isWidgetDispatchConfirmed,
+  shouldRetryAfterToolError,
+} from './agentPolicy.js'
+export type { NonRetryableAgentCode } from './agentPolicy.js'
 export { MCP_TOOL_CATALOG, MCP_TOOL_NAMES, getMcpToolDescriptor } from './toolCatalog.js'
 export type { McpToolDescriptor, McpToolName, McpToolParam } from './toolCatalog.js'
 
