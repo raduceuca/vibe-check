@@ -1,0 +1,111 @@
+{
+  "rule": "drop larger unless median beats smaller by >= 2",
+  "deltas": {
+    "A-B": 0,
+    "B-C": 0,
+    "A-C": 0
+  },
+  "keep": "C",
+  "reason": "all medians 10; ties keep smallest",
+  "conditions": {
+    "A": {
+      "n": 3,
+      "scores": [
+        10,
+        10,
+        10
+      ],
+      "median": 10,
+      "opened_any": false,
+      "replicates": [
+        {
+          "id": "A1",
+          "composite": 10,
+          "conventions": 10,
+          "domain": 10,
+          "opened": []
+        },
+        {
+          "id": "A2",
+          "composite": 10,
+          "conventions": 10,
+          "domain": 10,
+          "opened": []
+        },
+        {
+          "id": "A3",
+          "composite": 10,
+          "conventions": 10,
+          "domain": 10,
+          "opened": []
+        }
+      ]
+    },
+    "B": {
+      "n": 3,
+      "scores": [
+        10,
+        10,
+        10
+      ],
+      "median": 10,
+      "opened_any": false,
+      "replicates": [
+        {
+          "id": "B1",
+          "composite": 10,
+          "conventions": 10,
+          "domain": 10,
+          "opened": []
+        },
+        {
+          "id": "B2",
+          "composite": 10,
+          "conventions": 10,
+          "domain": 10,
+          "opened": []
+        },
+        {
+          "id": "B3",
+          "composite": 10,
+          "conventions": 10,
+          "domain": 10,
+          "opened": []
+        }
+      ]
+    },
+    "C": {
+      "n": 3,
+      "scores": [
+        10,
+        10,
+        10
+      ],
+      "median": 10,
+      "opened_any": false,
+      "replicates": [
+        {
+          "id": "C1",
+          "composite": 10,
+          "conventions": 10,
+          "domain": 10,
+          "opened": []
+        },
+        {
+          "id": "C2",
+          "composite": 10,
+          "conventions": 10,
+          "domain": 10,
+          "opened": []
+        },
+        {
+          "id": "C3",
+          "composite": 10,
+          "conventions": 10,
+          "domain": 10,
+          "opened": []
+        }
+      ]
+    }
+  }
+}
