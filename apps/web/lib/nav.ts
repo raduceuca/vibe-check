@@ -55,6 +55,7 @@ const DOCS_GROUPS: readonly NavItem[] = [
 const RESOURCES: readonly NavItem[] = [
   { label: 'Changelog', href: `${GITHUB_URL}/releases`, external: true },
   { label: 'GitHub', href: GITHUB_URL, external: true },
+  { label: 'Privacy', href: '/privacy' },
 ]
 
 // Server-only: assembles the full sidebar tree, resolving the fix categories to

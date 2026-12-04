@@ -13,7 +13,8 @@ html {
    ──────────────────────────────────────────────────────────────────────────── */
 
 .vc-landing,
-.vc-docs {
+.vc-docs,
+.vc-consent {
   --vc-bg: #ffffff;
   --vc-ink: #111112;
   --vc-ink-2: #3a3a3c;
@@ -2075,4 +2076,90 @@ html {
 }
 .vc-ledger-row:last-child {
   border-bottom: none;
+}
+
+/* Cookie consent banner (components/site/ConsentBanner.tsx). Light card,
+   bottom-left on desktop, full width minus gutters on phones. Sits above the
+   live widget (z 2147483645) while it is open. */
+.vc-consent {
+  position: fixed;
+  z-index: 2147483646;
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  max-width: 28rem;
+  margin: 0;
+  padding: 20px;
+  background: var(--vc-bg);
+  color: var(--vc-ink);
+  border: 1px solid var(--vc-line-strong);
+  border-radius: var(--vc-radius-lg);
+  box-shadow: 0 10px 30px rgba(17, 17, 18, 0.12);
+  font-family: var(--vc-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.vc-consent[hidden] { display: none; }
+.vc-consent-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vc-ink);
+}
+.vc-consent-body {
+  margin: 0;
+  color: var(--vc-ink-2);
+}
+.vc-consent-body a {
+  color: var(--vc-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vc-consent-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+.vc-consent-actions .vc-btn {
+  width: 100%;
+  padding: 0 12px;
+}
+.vc-consent-reply {
+  margin: 0;
+  font-weight: 500;
+}
+.vc-consent-reply:empty { display: none; }
+
+/* Footer "Cookies" control: a button that reads as a footer link. */
+.vc-footer-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--vc-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* /privacy */
+.vc-privacy { max-width: 760px; padding-bottom: 24px; }
+.vc-privacy-updated {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--vc-ink-3);
+}
+.vc-privacy h2 {
+  margin: 40px 0 10px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--vc-ink);
+}
+.vc-privacy .vc-p a {
+  color: var(--vc-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
